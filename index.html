@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparador de Viajes de Egresados - Escuelas 2028</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        .tab-btn.active { border-bottom: 4px solid #3b82f6; color: #1d4ed8; font-weight: bold; background-color: #eff6ff; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .tooltip .tooltiptext { visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased pb-20">
+
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-800 text-white py-10 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <span class="bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-blue-500/30">Análisis Consensuado para Padres</span>
+            <h1 class="text-3xl md:text-5xl font-bold mt-3 mb-2"><i class="fa-solid fa-plane-departure mr-3 text-blue-400"></i>Comparador de Viajes 2028</h1>
+            <p class="text-blue-200 text-sm md:text-base max-w-2xl mx-auto">Evaluación objetiva de costos, contratos, seguros y situación crediticia para el viaje de nuestros hijos.</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 mt-8 space-y-10">
+
+        <!-- TABLA COMPARATIVA PRINCIPAL -->
+        <section class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+            <div class="bg-gray-50 border-b px-6 py-4 flex justify-between items-center">
+                <h2 class="text-xl font-bold text-gray-800"><i class="fa-solid fa-table-list text-blue-600 mr-2"></i>Cuadro Comparativo General</h2>
+                <span class="text-xs text-gray-500 italic">* Datos extraídos de contratos y anexos oficiales</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[900px]">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-600 text-xs uppercase tracking-wider border-b">
+                            <th class="p-4">Empresa</th>
+                            <th class="p-4">Duración Efectiva</th>
+                            <th class="p-4">Inscripción / Matrícula</th>
+                            <th class="p-4">Costo Total Financiado</th>
+                            <th class="p-4">Estructura de Liberados (Base 20 pax)</th>
+                            <th class="p-4 text-center">Riesgo BCRA</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 text-sm">
+                        <!-- MAXDREAM -->
+                        <tr class="hover:bg-blue-50/30 transition-colors bg-gradient-to-r from-blue-50/50 to-white">
+                            <td class="p-4 font-bold text-gray-900 text-base">
+                                <span class="text-xs bg-blue-600 text-white font-bold px-2 py-0.5 rounded-full mr-2 block md:inline-block text-center">RECOMENDADO</span>
+                                <i class="fa-solid fa-medal text-blue-600 mr-1"></i> Maxdream
+                            </td>
+                            <td class="p-4">
+                                <span class="font-bold text-blue-900 block">12 Días / 10 Noches</span>
+                                <span class="text-xs text-gray-500">(9D/8N Bariloche + 3D/2N UPD/MDQ)</span>
+                            </td>
+                            <td class="p-4">
+                                <span class="line-through text-gray-400 block">$300.000</span>
+                                <span class="font-bold text-green-700">$250.000 <span class="text-xs">(Bonif. J. Hernández)</span></span>
+                            </td>
+                            <td class="p-4">
+                                <span class="font-bold block text-slate-800">$3.387.800 <span class="text-xs font-normal text-gray-500">(Plan 26 cuotas)</span></span>
+                                <span class="text-xs text-green-700 font-semibold block">Caución Woranz Incluida</span>
+                            </td>
+                            <td class="p-4 font-semibold text-blue-950">
+                                <span class="text-blue-800 block"><i class="fa-solid fa-gift mr-1"></i> 3 Pasajeros Liberados</span>
+                                <span class="text-gray-600 block"><i class="fa-solid fa-users-line mr-1"></i> 2 Padres Bonificados</span>
+                            </td>
+                            <td class="p-4 text-center">
+                                <span class="inline-flex items-center gap-1 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold cursor-help tooltip relative">
+                                    <i class="fa-solid fa-check-circle"></i> Nivel 1
+                                    <span class="tooltiptext absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-900 text-white text-xs rounded p-2 z-10 text-center">Situación 1: Normal. Excelente solvencia y cumplimiento.</span>
+                                </span>
+                            </td>
+                        </tr>
+                        <!-- TRAVEL ROCK -->
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="p-4 font-bold text-gray-800 text-base"><i class="fa-solid fa-star text-yellow-500 mr-1"></i> Travel Rock</td>
+                            <td class="p-4 font-semibold text-slate-700">9 Días / 8 Noches</td>
+                            <td class="p-4 font-semibold text-slate-700">$300.000 <span class="text-xs text-gray-400 block">(2 cuotas Mayo/Junio)</span></td>
+                            <td class="p-4">
+                                <span class="font-bold text-slate-800 block">$3.690.000 <span class="text-xs font-normal text-gray-500">(Plan 26 cuotas)</span></span>
+                                <span class="text-xs text-green-700 font-semibold block">Caución Prudencia Incluida</span>
+                            </td>
+                            <td class="p-4">
+                                <span class="text-slate-700 block">2.5 Liberados (1 c/ 8 pagos)</span>
+                                <span class="text-gray-500 block">1.3 Padres (1 c/ 15 pagos)</span>
+                            </td>
+                            <td class="p-4 text-center">
+                                <span class="inline-flex items-center gap-1 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold cursor-help tooltip relative">
+                                    <i class="fa-solid fa-check-circle"></i> Nivel 1
+                                    <span class="tooltiptext absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-900 text-white text-xs rounded p-2 z-10 text-center">Situación 1: Normal. Cumplimiento regular.</span>
+                                </span>
+                            </td>
+                        </tr>
+                        <!-- BAXXTER -->
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="p-4 font-bold text-gray-800 text-base">Baxxter Viajes</td>
+                            <td class="p-4 font-semibold text-slate-700">9 Días / 8 Noches</td>
+                            <td class="p-4 font-semibold text-slate-700">$300.000</td>
+                            <td class="p-4">
+                                <span class="font-bold text-slate-800 block">$3.500.000 <span class="text-xs text-gray-500">(Monto Base)</span></span>
+                                <span class="text-xs text-red-500 font-bold block">+ 4% Caución Extra ($140.000)</span>
+                            </td>
+                            <td class="p-4">
+                                <span class="text-slate-700 block">2 Liberados (1 c/ 10 pagos)</span>
+                                <span class="text-gray-500 block">1 Padre (1 c/ 20 pagos)</span>
+                            </td>
+                            <td class="p-4 text-center">
+                                <span class="inline-flex items-center gap-1 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold cursor-help tooltip relative">
+                                    <i class="fa-solid fa-check-circle"></i> Nivel 1
+                                    <span class="tooltiptext absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 bg-gray-900 text-white text-xs rounded p-2 z-10 text-center">Situación 1: Normal. Solvencia regularizada.</span>
+                                </span>
+                            </td>
+                        </tr>
+                        <!-- UPGRADE -->
+                        <tr class="hover:bg-red-50 transition-colors bg-red-50/40">
+                            <td class="p-4 font-bold text-red-700 text-base"><i class="fa-solid fa-triangle-exclamation mr-1 text-red-500"></i> Upgrade</td>
+                            <td class="p-4 text-red-700 font-bold">¡8 Días / 7 Noches!<span class="text-xs text-red-500 block font-normal">(1 noche menos que competencia)</span></td>
+                            <td class="p-4 font-semibold text-slate-700">$300.000</td>
+                            <td class="p-4">
+                                <span class="font-bold text-slate-800 block">$2.832.336 <span class="text-xs font-normal text-gray-500">(Plan 26 cuotas)</span></span>
+                                <span class="text-xs text-red-500 font-bold block">+ Seguro de Caución Extra</span>
+                            </td>
+                            <td class="p-4 italic text-gray-500">A confirmar por contrato (Aprox 1/10)</td>
+                            <td class="p-4 text-center">
+                                <span class="inline-flex items-center gap-1 bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-bold shadow-sm cursor-help tooltip relative animate-pulse">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Nivel 5
+                                    <span class="tooltiptext absolute bottom-full right-0 mb-2 w-56 bg-gray-900 text-white text-xs rounded p-2 z-10 text-center">Situación 5: Irrecuperable. Deudas significativas con atrasos mayores a un año. Alerta máxima de contratación.</span>
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="bg-red-50 border-t border-red-200 p-4 flex items-start gap-3">
+                <i class="fa-solid fa-circle-info text-red-600 mt-0.5"></i>
+                <div class="text-xs md:text-sm text-red-800">
+                    <strong>Advertencia de Seguridad Contractual:</strong> Al firmar contratos de fideicomiso y viajes estudiantiles a pagarse en 2 años, el estado financiero de la empresa es crucial. Contratar con firmas calificadas con <strong>Nivel 5 (Upgrade)</strong> incrementa exponencialmente el riesgo ante eventuales concursos preventivos, quiebras o cese de operaciones antes del viaje.
+                </div>
+            </div>
+        </section>
+
+        <!-- SISTEMA DE SOLAPAS DETALLADAS -->
+        <section class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+            <div class="bg-gray-50 border-b flex overflow-x-auto">
+                <button onclick="openTab(event, 'mxd')" class="tab-btn active px-6 py-4 text-sm md:text-base font-bold text-gray-600 focus:outline-none flex-1 transition-all border-r flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-medal text-blue-600"></i> Maxdream
+                </button>
+                <button onclick="openTab(event, 'tr')" class="tab-btn px-6 py-4 text-sm md:text-base font-medium text-gray-600 focus:outline-none flex-1 transition-all border-r flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-star text-yellow-500"></i> Travel Rock
+                </button>
+                <button onclick="openTab(event, 'bx')" class="tab-btn px-6 py-4 text-sm md:text-base font-medium text-gray-600 focus:outline-none flex-1 transition-all border-r flex items-center justify-center gap-2">
+                    Baxxter
+                </button>
+                <button onclick="openTab(event, 'up')" class="tab-btn px-6 py-4 text-sm md:text-base font-medium text-gray-600 focus:outline-none flex-1 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-red-500"></i> Upgrade
+                </button>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- SOLAPA MAXDREAM -->
+                <div id="mxd" class="tab-content active">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-4 mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-blue-900">Maxdream - Bariloche Full Max Premium</h3>
+                            <p class="text-xs text-gray-500 mt-1">Razón Social: Maxpoint S.A. • CUIT: 30-70823349-4 • Legajo EVT 11586</p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full border border-blue-200">
+                            12 Días de Experiencia Total (Bariloche + UPD)
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                        <div class="border border-gray-100 rounded-lg p-5 bg-slate-50/50">
+                            <h4 class="font-bold text-gray-900 mb-4 flex items-center gap-2 border-b pb-2"><i class="fa-solid fa-money-check-dollar text-blue-600"></i>Estructura Tarifaria Promocional</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="flex justify-between"><span>Matrícula de Inscripción:</span> <strong class="text-green-700">$250.000 <span class="font-normal text-xs text-gray-500">(Bonificación J. Hernández de $50.000)</span></strong></li>
+                                <li class="flex justify-between"><span>Plan 1 (Máximas Cuotas):</span> <strong>26 cuotas fijas de $130.300</strong></li>
+                                <li class="flex justify-between"><span>Plan 2 (Especial 13 Cuotas):</span> <strong>13 cuotas de $210.000 <span class="text-xs text-green-700">(Sin Ajuste IPC / Fijas)</span></strong></li>
+                                <li class="flex justify-between"><span>Plan 3 (Pago Contado):</span> <strong>3 pagos de $800.000 <span class="text-xs text-green-700">(Bonificación Especial)</span></strong></li>
+                                <li class="flex justify-between text-green-700 font-semibold border-t pt-2 mt-2">
+                                    <span>Seguro de Caución (Woranz):</span> <span><i class="fa-solid fa-check"></i> INCLUIDO EN CUOTAS</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-5 bg-slate-50/50">
+                            <h4 class="font-bold text-gray-900 mb-4 flex items-center gap-2 border-b pb-2"><i class="fa-solid fa-shield-halved text-blue-600"></i>Garantías, Salud y Beneficios Familia</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i><strong>Beneficio José Hernández:</strong> 3 pasajeros liberados + 2 adultos acompañantes bonificados en base de 20 pasajeros pagos.</li>
+                                <li><i class="fa-solid fa-kit-medical text-red-600 mr-2"></i><strong>Red Médica Premium:</strong> Assistravel con sistema de atención prioritaria y sala de espera diferenciada (<strong>Priority Access</strong>) en el <em>HPR (Hospital Privado Regional)</em>.</li>
+                                <li><i class="fa-solid fa-plane-up text-blue-600 mr-2"></i><strong>Taxi Aéreo de Emergencia:</strong> Convenio cerrado con <em>SAPSA Líneas Aéreas</em> (Learjet / Fairchild Metro) para vuelos de alta complejidad o traslados urgentes.</li>
+                                <li><i class="fa-solid fa-children text-blue-600 mr-2"></i><strong>Mellizos / Trillizos:</strong> Pagan el 50% cada uno (Beneficio 2x1).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50/70 p-5 rounded-lg border border-blue-100">
+                        <h4 class="font-bold text-blue-900 mb-3"><i class="fa-solid fa-location-dot mr-2"></i>Itinerario e Infraestructura Exclusiva</h4>
+                        <p class="text-sm text-blue-950 mb-3 leading-relaxed">
+                            Maxdream incluye un sistema de actividades denominadas "Bariloche Max" que no requieren cargos adicionales en destino:
+                        </p>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-blue-900">
+                            <li><i class="fa-solid fa-snowflake mr-2"></i>Clase de Esquí/Snowboard en el centro exclusivo White Park.</li>
+                            <li><i class="fa-solid fa-bicycle mr-2"></i>Exclusivo Snow Bike (Bicicletas de nieve con esquíes).</li>
+                            <li><i class="fa-solid fa-mountain mr-2"></i>Trineos Nórdicos en Piedras Blancas.</li>
+                            <li><i class="fa-solid fa-utensils mr-2"></i>Servicio MXD Gourmet: Comidas elaboradas dentro de hoteles, gaseosas libres línea Pepsi o Coca Cola, Fast Food post-disco.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SOLAPA TRAVEL ROCK -->
+                <div id="tr" class="tab-content">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-4 mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Travel Rock S.A.</h3>
+                            <p class="text-xs text-gray-500 mt-1">CUIT: 30-70788118-2 • Florida 253 1°A, CABA</p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-gray-100 text-gray-800 text-xs font-bold px-3 py-1 rounded-full border">
+                            9 Días / 8 Noches
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                        <div class="border border-gray-100 rounded-lg p-5">
+                            <h4 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-money-check-dollar text-blue-600 mr-2"></i>Tarifas y Financiación</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="flex justify-between"><span>Inscripción:</span> <strong>$300.000 (En dos cuotas de $150.000)</strong></li>
+                                <li class="flex justify-between"><span>Temporada Jun/Jul:</span> <strong>24 cuotas fijas de $141.250</strong></li>
+                                <li class="flex justify-between"><span>Temporada Ago/Sep:</span> <strong>26 cuotas fijas de $141.900</strong></li>
+                                <li class="flex justify-between text-green-700 font-semibold border-t pt-2 mt-2">
+                                    <span>Seguro de Caución (Prudencia):</span> <span><i class="fa-solid fa-check"></i> INCLUIDO EN CUOTAS</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-5">
+                            <h4 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-users text-blue-600 mr-2"></i>Beneficios y Restricciones</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i><strong>Liberados:</strong> 1 al 100% cada 8 pasajeros pagos.</li>
+                                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i><strong>Acompañantes:</strong> 1 Padre bonificado cada 15 pagadores.</li>
+                                <li><i class="fa-solid fa-handshake-angle text-blue-600 mr-2"></i><strong>Plan Hermano:</strong> 10% de descuento en la chequera si ya viajó con TR.</li>
+                                <li><i class="fa-solid fa-circle-exclamation text-orange-600 mr-2"></i><strong>Tolerancia de Atraso:</strong> Tolerancia de hasta 2 cuotas impagas en el Plan Fijo.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 p-5 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-800 mb-3"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Letra Chica Crítica: Cláusula de Confidencialidad</h4>
+                        <p class="text-sm text-yellow-900 leading-relaxed">
+                            El anexo de Travel Rock cuenta con una cláusula muy rigurosa que prohíbe divulgar la información del contrato, sacar fotos de la chequera o publicarla en redes sociales. <strong>En caso de incumplimiento, la empresa sanciona al contingente reduciendo los liberados a la escala legal estándar (1 cada 12 pasajeros pagos).</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SOLAPA BAXXTER -->
+                <div id="bx" class="tab-content">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-4 mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Baxxter Viajes</h3>
+                            <p class="text-xs text-gray-500 mt-1">Razón Social: Express S.R.L. • CUIT: 33-64354439-9</p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-gray-100 text-gray-800 text-xs font-bold px-3 py-1 rounded-full border">
+                            9 Días / 8 Noches
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                        <div class="border border-gray-100 rounded-lg p-5">
+                            <h4 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-money-check-dollar text-blue-600 mr-2"></i>Tarifas y Financiación</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="flex justify-between"><span>Inscripción de Adhesión:</span> <strong>$300.000</strong></li>
+                                <li class="flex justify-between"><span>Precio Base del Tour:</span> <strong>$3.500.000</strong></li>
+                                <li class="flex justify-between text-red-600 font-semibold border-t pt-2 mt-2">
+                                    <span>Seguro de Caución / Cuota Cero:</span> <span>+ 4% EXTRA ($140.000)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-5">
+                            <h4 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-users text-blue-600 mr-2"></i>Beneficios y Promociones</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i><strong>Liberados:</strong> 1 al 100% cada 10 pasajeros de cuota completa.</li>
+                                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i><strong>Padres:</strong> 1 bonificado cada 20 pagadores activos.</li>
+                                <li><i class="fa-solid fa-people-roof text-blue-600 mr-2"></i><strong>Plan Mellizos:</strong> Cada hermano abona el 50% del total (2x1).</li>
+                                <li><i class="fa-solid fa-graduation-cap text-indigo-600 mr-2"></i><strong>Promedios Secundarios:</strong> Recompensa de 1 viaje liberado a los 10 mejores promedios.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-orange-50 p-5 rounded-lg border border-orange-200">
+                        <h4 class="font-bold text-orange-800 mb-3"><i class="fa-solid fa-circle-info mr-2"></i>Letra Chica Crítica: Multa por Atraso en Cuotas</h4>
+                        <p class="text-sm text-orange-900 leading-relaxed">
+                            Baxxter cuenta con penalidades estrictas en el <strong>Plan Promocional (10 cuotas fijas)</strong>: el atraso de tan solo 1 (una) cuota mensual cancela inmediatamente la condición de cuota fija. A partir de allí, el saldo total a pagar se empezará a ajustar por el Índice de Precios al Consumidor (IPC) del INDEC.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SOLAPA UPGRADE -->
+                <div id="up" class="tab-content">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-4 mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-900">Upgrade Turismo Estudiantil</h3>
+                            <p class="text-xs text-red-500 mt-1">Razón Social: D.C. Viajes y Turismo S.A. • CUIT: 33-70911653-9</p>
+                        </div>
+                        <span class="mt-2 md:mt-0 bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full border border-red-300">
+                            ¡SOLO 8 Días / 7 Noches!
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                        <div class="border border-gray-100 rounded-lg p-5 bg-red-50/10">
+                            <h4 class="font-bold text-red-900 mb-4 border-b pb-2"><i class="fa-solid fa-money-check-dollar mr-2"></i>Costos y Financiación</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="flex justify-between"><span>Matrícula de Inscripción:</span> <strong>$300.000</strong></li>
+                                <li class="flex justify-between"><span>Plan Cuotas Fijas:</span> <strong>26 cuotas fijas de $108.936 (Total base: $2.832.336)</strong></li>
+                                <li class="flex justify-between text-red-600 font-semibold border-t pt-2 mt-2">
+                                    <span>Seguro de Caución / Cuota Cero:</span> <span>+ 4% EXTRA</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-100 rounded-lg p-5">
+                            <h4 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-star text-blue-600 mr-2"></i>Servicios Clave</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-mountain text-slate-600 mr-2"></i><strong>3 Cerros Incluidos:</strong> Catedral, Viejo y Lopez por contrato.</li>
+                                <li><i class="fa-solid fa-kit-medical text-red-500 mr-2"></i><strong>Asistencia de Salud:</strong> Doble cobertura Assist Card + Assist Travel.</li>
+                                <li><i class="fa-solid fa-utensils text-orange-500 mr-2"></i><strong>Gastro Estudiantil:</strong> 6 comidas diarias (All Inclusive).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-100/50 p-5 rounded-lg border border-red-200 text-red-900">
+                        <h4 class="font-bold text-red-800 mb-3"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Advertencias Críticas (Upgrade)</h4>
+                        <ul class="list-disc pl-5 space-y-2 text-sm">
+                            <li><strong>Riesgo Financiero Alto:</strong> Situación de deuda irrecuperable en el Banco Central (Nivel 5). Representa un riesgo extremo para depósitos a pagar en 2 años.</li>
+                            <li><strong>Menor Estadía Real:</strong> El contrato oficial detalla estrictamente <strong>7 noches de hotelería</strong>, es decir, una noche menos que Travel Rock, Baxxter y Maxdream.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALCULADORA INTERACTIVA COMPLETA -->
+        <section class="bg-gradient-to-br from-slate-900 to-blue-950 rounded-xl shadow-xl overflow-hidden text-white mb-10">
+            <div class="p-6 border-b border-blue-800/50">
+                <h2 class="text-2xl font-bold flex items-center"><i class="fa-solid fa-calculator text-blue-300 mr-3"></i>Calculadora de Costos Reales</h2>
+                <p class="text-blue-200 text-xs md:text-sm mt-1">Selecciona el plan, añade impuestos, seguros o descuentos de hermanos para ver la comparativa real de bolsillo.</p>
+            </div>
+            
+            <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-5 gap-8">
+                <div class="md:col-span-3 space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-blue-200 mb-2">1. Seleccionar Empresa y Plan de Pago:</label>
+                        <select id="calc-plan" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-400" onchange="calculateTotal()">
+                            <option value="MXD-3387800-250000">Maxdream - Plan 26 Cuotas ($3.387.800 + $250.000 Insc.) [CAUCIÓN INCLUIDA]</option>
+                            <option value="MXD-2730000-250000">Maxdream - Plan 13 Cuotas Especial ($2.730.000 + $250.000 Insc.) [CAUCIÓN INCLUIDA]</option>
+                            <option value="TR-3690000-300000">Travel Rock - Plan Ago/Sep 26 Cuotas ($3.690.000 + $300.000 Insc.) [CAUCIÓN INCLUIDA]</option>
+                            <option value="TR-3390000-300000">Travel Rock - Plan Jun/Jul 24 Cuotas ($3.390.000 + $300.000 Insc.) [CAUCIÓN INCLUIDA]</option>
+                            <option value="BX-3500000-300000">Baxxter - Precio Base Jul/Sep ($3.500.000 + $300.000 Insc.)</option>
+                            <option value="UP-2832336-300000">Upgrade - Plan 26 Cuotas ($2.832.336 + $300.000 Insc.)</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-4 rounded-lg space-y-4 border border-slate-700">
+                        <h4 class="font-semibold text-blue-100 border-b border-slate-700 pb-2">2. Costos Adicionales y Descuentos</h4>
+                        
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="calc-caucion" class="w-5 h-5 rounded text-blue-500 focus:ring-blue-500 bg-gray-700 border-gray-600" onchange="calculateTotal()" checked>
+                                <span class="ml-3 text-sm group-hover:text-blue-200 transition-colors">
+                                    Seguro de Caución / Cuota Cero (4%)<br>
+                                    <span class="text-xs text-gray-400">(Aplica solo a Baxxter y Upgrade. TR y Maxdream ya lo incluyen en la cuota).</span>
+                                </span>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="calc-tasas" class="w-5 h-5 rounded text-blue-500 focus:ring-blue-500 bg-gray-700 border-gray-600" onchange="calculateTotal()" checked>
+                                <span class="ml-3 text-sm group-hover:text-blue-200 transition-colors">Tasas de Embarque / Aeropuerto (Est. $150.000)</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-center justify-between cursor-pointer group">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="calc-excursiones" class="w-5 h-5 rounded text-blue-500 focus:ring-blue-500 bg-gray-700 border-gray-600" onchange="calculateTotal()">
+                                <span class="ml-3 text-sm group-hover:text-blue-200 transition-colors">Gastos extras e imprevistos en Bariloche (Est. $200.000)</span>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-center justify-between cursor-pointer group border-t border-slate-700 pt-3">
+                            <div class="flex items-center">
+                                <input type="checkbox" id="calc-hermano" class="w-5 h-5 rounded text-green-500 focus:ring-green-500 bg-gray-700 border-gray-600" onchange="calculateTotal()">
+                                <span class="ml-3 text-sm text-green-400 font-semibold group-hover:text-green-300 transition-colors">Aplicar Descuento Hermano / Plan Especial (-10%)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 flex flex-col justify-center bg-slate-950 p-6 rounded-xl border border-slate-800 text-center">
+                    <p class="text-blue-200 text-xs font-semibold uppercase tracking-wider mb-2">Presupuesto Estimado Final</p>
+                    <p class="text-4xl md:text-5xl font-bold text-white mb-2" id="total-display">$0</p>
+                    <span class="text-xs text-blue-400" id="calc-breakdown"></span>
+                    <p class="text-[10px] text-slate-500 mt-6 leading-relaxed">
+                        * Los cálculos se realizan sumando de manera transparente la matrícula de inscripción correspondiente a cada plan. El descuento del 10% aplica sobre el costo base de las cuotas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SISTEMA DE VERIFICACIÓN BCRA -->
+        <section class="bg-white rounded-xl shadow-md p-6 border border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="space-y-2">
+                <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns text-blue-600"></i> Verificación Financiera en Tiempo Real
+                </h3>
+                <p class="text-sm text-gray-600">
+                    Cualquier familia puede consultar gratis la situación de deudas de las agencias ingresando la Razón Social o el CUIT en la Central del Banco Central (BCRA).
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-gray-500 mt-3 font-semibold">
+                    <span class="bg-gray-100 p-2 rounded">Maxdream: 30-70823349-4</span>
+                    <span class="bg-gray-100 p-2 rounded">Travel Rock: 30-70788118-2</span>
+                    <span class="bg-gray-100 p-2 rounded">Baxxter: 33-64354439-9</span>
+                    <span class="bg-gray-100 p-2 rounded text-red-600">Upgrade: 33-70911653-9</span>
+                </div>
+            </div>
+            <a href="https://www.bcra.gob.ar/situacion-crediticia/" target="_blank" class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-lg text-center shadow transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i> Consultar BCRA
+            </a>
+        </section>
+
+    </main>
+
+    <script>
+        // Lógica de pestañas
+        function openTab(evt, companyId) {
+            document.querySelectorAll('.tab-content').forEach(c => {
+                c.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            document.getElementById(companyId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Lógica de la calculadora de costos
+        function calculateTotal() {
+            const planValue = document.getElementById('calc-plan').value;
+            const checkCaucion = document.getElementById('calc-caucion').checked;
+            const checkTasas = document.getElementById('calc-tasas').checked;
+            const checkExcursiones = document.getElementById('calc-excursiones').checked;
+            const checkHermano = document.getElementById('calc-hermano').checked;
+            
+            const [company, baseStr, matriculaStr] = planValue.split('-');
+            let base = parseFloat(baseStr);
+            let matricula = parseFloat(matriculaStr);
+
+            // Aplicar descuento de hermano sobre el costo de las cuotas base
+            let baseConDescuento = base;
+            if (checkHermano) {
+                baseConDescuento = base * 0.90;
+            }
+
+            let total = baseConDescuento + matricula;
+
+            // Seguro de Caución: solo suma 4% extra para Baxxter (BX) y Upgrade (UP)
+            if (checkCaucion && (company === 'BX' || company === 'UP')) {
+                total += (baseConDescuento * 0.04);
+            }
+
+            // Tasas de Embarque
+            if (checkTasas) {
+                total += 150000;
+            }
+
+            // Excursiones / extras
+            if (checkExcursiones) {
+                total += 200000;
+            }
+
+            // Formatear moneda argentina sin decimales
+            const formatter = new Intl.NumberFormat('es-AR', {
+                style: 'currency',
+                currency: 'ARS',
+                maximumFractionDigits: 0
+            });
+
+            document.getElementById('total-display').innerText = formatter.format(total);
+            document.getElementById('calc-breakdown').innerText = `Matrícula (${formatter.format(matricula)}) + Cuotas (${formatter.format(baseConDescuento)})` + 
+                (checkTasas ? " + Tasas ($150.000)" : "") + 
+                (checkExcursiones ? " + Extras ($200.000)" : "");
+        }
+
+        // Ejecutar cálculo automático al cargar la página
+        window.onload = function() {
+            calculateTotal();
+        };
+    </script>
+</body>
+</html>
